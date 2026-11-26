@@ -1,0 +1,23 @@
+services:
+  # Contenedor 1: Frontend (index.html, styles.css, app.js) -> puerto 80
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    restart: always          # RNF-03: vuelve a arrancar solo tras un reboot
+    ports:
+      - "80:80"
+
+  # Contenedor 2: Backend flask-chat -> puerto 5001
+  # Habla con Supabase (flecha 3) y con Gemini vía OpenRouter (flecha 4)
+  backend:
+    build: ./backend
+    container_name: flask-chat
+    env_file: .env
+    restart: always
+    ports:
+      - "5001:5001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5001/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

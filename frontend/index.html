@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111214" />
+    <meta name="description" content="Reserva tu próxima cita en Barbería El Filo." />
+    <title>El Filo — Barbería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body data-theme="dark">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="El Filo, inicio">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-name">EL FILO<span>BARBERÍA</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link is-active" href="#asistente">Asistente</a>
+        <a class="nav-link" href="#servicios">Servicios</a>
+        <a class="nav-link" href="#contacto">Contacto</a>
+      </nav>
+      <div class="nav-tools">
+        <a class="contact-link" href="tel:+576043225510"><span class="colombia-code">CO</span> Bucaramanga, Santander</a>
+        <span class="tools-divider" aria-hidden="true"></span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="true" title="Activar modo claro">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-label">Modo claro</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="welcome-row" aria-labelledby="page-title">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> BARBERÍA DE AUTOR · BUCARAMANGA</p>
+          <h1 id="page-title">Buen corte.<br /><span>Mejor día.</span></h1>
+          <div class="welcome-aside">
+            <p>Tu próximo corte empieza con una conversación. Cuéntanos qué necesitas.</p>
+            <span class="location-tag"><span aria-hidden="true">⌖</span> Bucaramanga, Santander</span>
+          </div>
+        </div>
+        <div class="welcome-photo" role="img" aria-label="Herramientas profesionales de barbería dispuestas sobre una superficie oscura"></div>
+      </section>
+
+      <section class="workspace" aria-label="Chat de El Filo">
+        <section class="chat-panel" id="asistente" aria-labelledby="chat-heading">
+          <div class="panel-heading chat-heading">
+            <div class="assistant-avatar" aria-hidden="true"><span>EF</span><i></i></div>
+            <div>
+              <h2 id="chat-heading">Tu barbero virtual</h2>
+              <p><span class="online-dot"></span> En línea · Agenda tu cita por aquí</p>
+            </div>
+            <span class="demo-label" id="ai-status" title="Estado del asistente de IA">IA</span>
+          </div>
+          <div class="chat-body" id="chat-messages" aria-live="polite" aria-label="Conversación">
+            <div class="message assistant-message">
+              <span class="message-avatar" aria-hidden="true">EF</span>
+              <div class="message-content">
+                <p>¡Hola! Bienvenido a El Filo. Soy tu barbero virtual: puedo contarte sobre nuestros servicios o reservarte una silla. ¿Qué te gustaría hacer?</p>
+                <time>Ahora</time>
+              </div>
+            </div>
+            <div class="quick-prompts" id="quick-prompts">
+              <button type="button" class="prompt-chip" data-prompt="servicios"><span>✳</span> Ver servicios</button>
+              <button type="button" class="prompt-chip" data-prompt="reservar"><span>＋</span> Reservar cita</button>
+              <button type="button" class="prompt-chip" data-prompt="mis citas"><span>◷</span> Mis citas</button>
+            </div>
+          </div>
+          <form class="chat-composer" id="chat-form">
+            <label class="sr-only" for="chat-input">Escribe tu mensaje</label>
+            <input id="chat-input" name="message" type="text" placeholder="Escribe aquí..." autocomplete="off" maxlength="500" />
+            <button class="send-button" type="submit" aria-label="Enviar mensaje" title="Enviar mensaje"><span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="chat-footnote"><span aria-hidden="true">✦</span> Atención personalizada · Bucaramanga, Santander</p>
+        </section>
+      </section>
+
+      <section class="services-section" id="servicios" aria-labelledby="services-heading">
+        <div class="appointments-title">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> SERVICIOS EN BUCARAMANGA</p>
+            <h2 id="services-heading">Tu estilo, a tu manera</h2>
+          </div>
+          <span class="calendar-icon" aria-hidden="true">✳</span>
+        </div>
+        <div class="service-cards">
+          <article class="service-card"><span>01 / CORTE</span><h3>Corte Clásico</h3><p>Precisión y forma, a tu medida.</p><strong>$35.000 <small>COP</small></strong></article>
+          <article class="service-card"><span>02 / COMBO</span><h3>Corte + Barba</h3><p>Un refresh completo, de principio a fin.</p><strong>$55.000 <small>COP</small></strong></article>
+          <article class="service-card"><span>03 / AFEITADO</span><h3>Afeitado Premium</h3><p>Ritual clásico, acabado impecable.</p><strong>$45.000 <small>COP</small></strong></article>
+          <article class="service-card"><span>04 / BARBA</span><h3>Diseño de Barba</h3><p>Perfilado y diseño con intención.</p><strong>$25.000 <small>COP</small></strong></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contacto">
+      <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">EF</span><span class="brand-name">EL FILO<span>BARBERÍA</span></span></a>
+      <span><span class="colombia-flag" aria-label="Colombia">🇨🇴</span> Bucaramanga, Santander</span>
+      <a href="tel:+576043225510">+57 604 322 5510</a>
+      <span class="footer-hours">MAR–DOM · 9:00–20:00</span>
+      <div class="social-links" aria-label="Redes sociales"><a href="https://instagram.com" aria-label="Instagram">◎</a><a href="https://facebook.com" aria-label="Facebook">f</a></div>
+      <span class="copyright">© 2026 El Filo Barbería</span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
